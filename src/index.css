@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sarabun", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Cloud Animations */
+@keyframes cloud-float-slow {
+  0% {
+    transform: translateX(-20%) translateY(0px);
+  }
+  50% {
+    transform: translateX(50vw) translateY(15px);
+  }
+  100% {
+    transform: translateX(105vw) translateY(0px);
+  }
+}
+
+@keyframes cloud-float-medium {
+  0% {
+    transform: translateX(-25%) translateY(10px);
+  }
+  50% {
+    transform: translateX(45vw) translateY(-10px);
+  }
+  100% {
+    transform: translateX(105vw) translateY(10px);
+  }
+}
+
+@keyframes cloud-float-fast {
+  0% {
+    transform: translateX(-30%) translateY(-5px);
+  }
+  50% {
+    transform: translateX(52vw) translateY(5px);
+  }
+  100% {
+    transform: translateX(105vw) translateY(-5px);
+  }
+}
+
+.cloud-slow {
+  animation: cloud-float-slow 35s infinite linear;
+}
+
+.cloud-medium {
+  animation: cloud-float-medium 25s infinite linear;
+}
+
+.cloud-fast {
+  animation: cloud-float-fast 18s infinite linear;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Shine Sweep Effect */
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-150%) rotate(25deg);
+  }
+  30% {
+    transform: translateX(180%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(180%) rotate(25deg);
+  }
+}
+
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -60%;
+  width: 40%;
+  height: 300%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  animation: shineSweep 4s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Scrollbar styles for glassmorphism sidebar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
